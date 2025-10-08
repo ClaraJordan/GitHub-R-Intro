@@ -1,0 +1,17 @@
+---
+title: "GitHub R Intro"
+author: "Clara Jordan"
+date: "2025-10-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Execute set up script
+
+```{r}
+##### Set Up Script
+source("GitSetUp.R")
+```
