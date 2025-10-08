@@ -15,3 +15,10 @@ knitr::opts_chunk$set(echo = TRUE)
 ##### Set Up Script
 source("GitSetUp.R")
 ```
+
+```{r}
+data(penguins)
+
+penguins
+```
+
