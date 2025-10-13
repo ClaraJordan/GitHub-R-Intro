@@ -1,0 +1,80 @@
+---
+title: "Week 8 Coding Exercises"
+author: "Clara Jordan"
+date: "2025-10-13"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Execute set up script
+
+```{r}
+##### Set Up Script
+source("GitSetUp.R")
+```
+
+# Coding Exercises
+
+## Load in data
+
+```{r}
+data("knz_bison")
+```
+
+## 1. Create a new column in the bison dataset that calculates the individual’s age at the time of observation.
+
+```{r}
+knz_bison <- knz_bison %>%
+  mutate(Age = rec_year-animal_yob) %>%
+  print()
+```
+
+The output in the knitted document doesn't show the Age column because it's on the end but I promise it's there!
+
+## 2. Write a function that will first filter the bison dataset based on any user-specified weight threshold (returning the filtered dataset).
+
+```{r}
+# Writing the function
+weight_function <- function(x) {
+  knz_bison %>%
+  filter(animal_weight > x ) %>%
+  print()
+}
+
+# Example use of the function
+weight_function(x = 1000)
+```
+
+## 3. Create a boxplot showing weight distribution between male and female bison, and then conduct a t-test to see if weight is significantly difference between males and females.
+
+### Creating a boxplot: 
+```{r}
+ggplot(data = knz_bison, mapping = aes(x = animal_weight, color = animal_sex)) +
+  geom_boxplot() +
+  labs(title = "Weight Distributions of Bison", x = "Weight") +
+  theme_minimal()
+```
+
+We can visually see that it looks like females have a heavier median weight than males, with overlapping distributions. A t-test will show us if this difference is statistically significant. 
+
+### Testing for t-test assumptions: 
+```{r}
+knz_bison %>%
+levene_test(animal_weight ~ animal_sex)
+```
+
+The levene test revealed that the variance of the two groups is not equal, so we can now use a non-parametric t-test which accounts for this. 
+
+### Conducting the t-test: 
+```{r}
+knz_bison %>%
+  t_test(animal_weight ~ animal_sex, var.equal = FALSE)
+```
+
+The p-value is <0.05 which indicates a statistical significance between the weight of bison based on their sex. Thus, weight is significantly different between males and females. 
+
+
+
